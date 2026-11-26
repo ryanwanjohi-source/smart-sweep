@@ -14,27 +14,22 @@
 
 <div class="page">
 
-    <!-- ===== The left side menu. It is the same on every page.
-         The link with class "active" is the page you are on now. ===== -->
+    <!-- Resident navigation -->
     <div class="sidebar">
         <div class="logo">
-            <img class="logo-img" src="img/smart-sweep-logo-mark.png" alt="Smart Sweep logo">
+            <img class="logo-img" src="img/smart-sweep-logo.png" alt="Smart Sweep logo">
             <div class="logo-name">Smart Sweep</div>
             <div class="logo-small">Garbage Management</div>
         </div>
         <div class="menu">
-            <div class="menu-title">MENU</div>
+            <div class="menu-title">RESIDENT</div>
             <a href="dashboard.html" class="active">Dashboard</a>
-            <a href="about.html">About</a>
             <a href="bins.html">Smart Bins</a>
-            <a href="alerts.html">Alerts <span class="count">3</span></a>
-            <a href="routes.html">Routes</a>
-            <a href="checkpoints.html">Checkpoints</a>
-            <a href="reports.html">Reports</a>
-            <a href="users.html">Users</a>
+            <a href="pay.html">Pay Invoice</a>
+            <a href="reviews.html">Reviews</a>
         </div>
         <div class="logout">
-            <a href="login.html">Log Out</a>
+            <a href="logout.html">Sign out</a>
         </div>
     </div>
 
@@ -130,27 +125,13 @@
                 </table>
             </div>
 
-            <!-- The latest alerts -->
             <div class="box">
                 <div class="box-head">
-                    <h2>Latest Alerts</h2>
-                    <a class="right" href="alerts.html">View all alerts</a>
+                    <h2>Resident Services</h2>
                 </div>
-                <div class="alert-row">
-                    <div class="what">NRB-001 reached 92% — fill-level alert</div>
-                    <div class="when">Kilimani · Today, 08:42</div>
-                </div>
-                <div class="alert-row">
-                    <div class="what">NRB-004 reached 85% — fill-level alert</div>
-                    <div class="when">Ruaka · Today, 07:15</div>
-                </div>
-                <div class="alert-row">
-                    <div class="what">Route R-03 delayed by 25 minutes</div>
-                    <div class="when">Driver J. Mwangi · Today, 09:03</div>
-                </div>
-                <div class="alert-row">
-                    <div class="what">Route R-02 completed — 6 bins emptied</div>
-                    <div class="when">Westlands · Today, 08:20</div>
+                <div class="box-body">
+                    <p><a class="btn" href="pay.html">Pay an invoice</a></p>
+                    <p style="margin-top: 12px"><a class="btn btn-white" href="reviews.html">Write a review</a></p>
                 </div>
             </div>
 
@@ -160,5 +141,6 @@
     </div>
 </div>
 
+<script src="js/current_user.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Routes &amp; Drivers — Smart Sweep</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="page">
+    <div class="sidebar">
+        <div class="logo">
+            <img class="logo-img" src="img/smart-sweep-logo.png" alt="Smart Sweep logo">
+            <div class="logo-name">Smart Sweep</div>
+            <div class="logo-small">Garbage Management</div>
+        </div>
+        <div class="menu">
+            <div class="menu-title">DISPATCHER</div>
+            <a href="dispatcher.html" class="active">Routes &amp; Drivers</a>
+        </div>
+        <div class="logout"><a href="logout.html">Sign out</a></div>
+    </div>
+
+    <div class="main">
+        <div class="top">
+            <div class="user">David Kamau<small>Dispatcher</small></div>
+            <h1>Routes &amp; Drivers</h1>
+            <div class="date">Dispatch overview</div>
+        </div>
+        <div class="content">
+            <div class="cards">
+                <div class="card"><div class="card-title">ROUTES TODAY</div><div class="number">4</div><div class="note">Routes in the schedule</div></div>
+                <div class="card"><div class="card-title">AVAILABLE DRIVERS</div><div class="number">2</div><div class="note">Ready for assignment</div></div>
+                <div class="card"><div class="card-title">IN PROGRESS</div><div class="number orange">1</div><div class="note">Driver on the road</div></div>
+                <div class="card"><div class="card-title">WAITING ALERTS</div><div class="number red">3</div><div class="note">Require dispatcher action</div></div>
+            </div>
+
+            <div class="box">
+                <div class="box-head">
+                    <h2>Allocate a route to a driver</h2>
+                </div>
+                <div class="box-body">
+                    <form id="route-assignment-form">
+                        <div class="field">
+                            <label for="route">Route</label>
+                            <select id="route" name="route" required>
+                                <option value="">Choose a route</option>
+                                <option value="R-05">R-05 — Kilimani &amp; Ruaka Pickups</option>
+                                <option value="R-03">R-03 — Kasarani Round</option>
+                                <option value="R-02">R-02 — Westlands Round</option>
+                                <option value="R-01">R-01 — Karen &amp; South C Round</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="driver">Driver</label>
+                            <select id="driver" name="driver" required>
+                                <option value="">Choose a driver</option>
+                                <option>James Mwangi</option>
+                                <option>Peter Otieno</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn">Assign Driver</button>
+                        <p id="assignment-status" class="small grey-text" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+                <table>
+                    <tr><th>ROUTE</th><th>STATUS</th><th>ASSIGNED DRIVER</th></tr>
+                    <tr><td>R-05 — Kilimani &amp; Ruaka</td><td><span class="badge orange">Planned</span></td><td class="route-driver" data-route-code="R-05" data-default-driver="P. Otieno">P. Otieno</td></tr>
+                    <tr><td>R-03 — Kasarani</td><td><span class="badge blue">In Progress</span></td><td class="route-driver" data-route-code="R-03" data-default-driver="J. Mwangi">J. Mwangi</td></tr>
+                    <tr><td>R-02 — Westlands</td><td><span class="badge">Completed</span></td><td class="route-driver" data-route-code="R-02" data-default-driver="M. Njoroge">M. Njoroge</td></tr>
+                    <tr><td>R-01 — Karen &amp; South C</td><td><span class="badge">Completed</span></td><td class="route-driver" data-route-code="R-01" data-default-driver="P. Otieno">P. Otieno</td></tr>
+                </table>
+            </div>
+
+            <div class="box">
+                <div class="box-head">
+                    <h2>Waiting Alerts</h2>
+                </div>
+                <table>
+                    <tr><th>ALERT</th><th>BIN / ROUTE</th><th>DETAIL</th><th>STATUS</th></tr>
+                    <tr><td>AL-1042</td><td>NRB-001 — Kilimani</td><td>Fill level 92%</td><td><span class="badge red">Waiting</span></td></tr>
+                    <tr><td>AL-1041</td><td>NRB-004 — Ruaka</td><td>Fill level 85%</td><td><span class="badge red">Waiting</span></td></tr>
+                    <tr><td>AL-1040</td><td>Route R-03 — Kasarani</td><td>Delayed 25 minutes</td><td><span class="badge orange">Waiting</span></td></tr>
+                </table>
+            </div>
+            <p class="foot-note">Route assignments are saved in this browser for this demo. They are not written to MySQL.</p>
+        </div>
+    </div>
+</div>
+<script src="js/current_user.js" defer></script>
+<script src="js/route_assignments.js" defer></script>
+</body>
+</html>

@@ -1,8 +1,5 @@
 <!DOCTYPE html>
-<!-- Smart Sweep — Sign Up page.
-     This is where a new resident creates an account. The resident
-     types their details and clicks Create Account. The form then
-     opens the login page, so the resident can log in straight away. -->
+<!-- Smart Sweep — Sign Up page for new residents. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -17,42 +14,40 @@
         <div class="login-box">
 
             <!-- The system logo and name -->
-            <div class="logo-box">S</div>
-            <div class="logo-name" style="color:#1c2b23;">Smart Sweep</div>
-            <div class="logo-small">Garbage Management System</div>
+            <img class="login-logo" src="img/smart-sweep-logo.png" alt="Smart Sweep - Smart Waste Management">
 
             <h1>Create your account</h1>
             <p class="sub">Sign up as a resident to request collections, follow your bin and pay for the service.</p>
 
-            <!-- The sign up form. When it is submitted, it opens login.html -->
-            <form action="login.html" method="get">
+            <!-- The sign up form is saved by register.php -->
+            <form action="register.php" method="post">
                 <div class="field">
                     <label for="fullname">Full name</label>
-                    <input type="text" id="fullname" name="fullname" placeholder="e.g. Mary Wanjiku" required>
+                    <input type="text" id="fullname" name="fullname" placeholder="e.g. Mary Wanjiku" maxlength="100" autocomplete="name" required>
                 </div>
                 <div class="field">
                     <label for="username">Username</label>
-                    <input type="text" id="username" name="username" placeholder="Choose a username" required>
+                    <input type="text" id="username" name="username" placeholder="Choose a username" maxlength="50" autocomplete="username" required>
                 </div>
                 <div class="field">
                     <label for="phone">Phone number</label>
-                    <input type="tel" id="phone" name="phone" placeholder="e.g. 0712 345 678" required>
+                    <input type="tel" id="phone" name="phone" placeholder="e.g. 0712 345 678" maxlength="20" autocomplete="tel" required>
                 </div>
                 <div class="field">
                     <label for="email">Email address</label>
-                    <input type="email" id="email" name="email" placeholder="e.g. mary@example.com" required>
+                    <input type="email" id="email" name="email" placeholder="e.g. mary@example.com" maxlength="254" autocomplete="email" required>
                 </div>
                 <div class="field">
                     <label for="estate">Estate / Area</label>
-                    <input type="text" id="estate" name="estate" placeholder="e.g. Kilimani" required>
+                    <input type="text" id="estate" name="estate" placeholder="e.g. Kilimani" maxlength="80" required>
                 </div>
                 <div class="field">
                     <label for="password">Password</label>
-                    <input type="password" id="password" name="password" placeholder="Create a password" required>
+                    <input type="password" id="password" name="password" placeholder="Create a password" minlength="8" maxlength="72" autocomplete="new-password" required>
                 </div>
                 <div class="field">
                     <label for="confirm">Confirm password</label>
-                    <input type="password" id="confirm" name="confirm" placeholder="Type the password again" required>
+                    <input type="password" id="confirm" name="confirm" placeholder="Type the password again" minlength="8" maxlength="72" autocomplete="new-password" required>
                 </div>
                 <button type="submit" class="btn">Create Account</button>
             </form>

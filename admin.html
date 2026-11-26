@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Control — Smart Sweep</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="page">
+    <div class="sidebar">
+        <div class="logo">
+            <img class="logo-img" src="img/smart-sweep-logo.png" alt="Smart Sweep logo">
+            <div class="logo-name">Smart Sweep</div>
+            <div class="logo-small">Garbage Management</div>
+        </div>
+        <div class="menu">
+            <div class="menu-title">ADMINISTRATOR</div>
+            <a href="admin.html" class="active">System Control</a>
+        </div>
+        <div class="logout"><a href="logout.html">Sign out</a></div>
+    </div>
+
+    <div class="main">
+        <div class="top">
+            <div class="user">Ryan Wachira<small>Administrator</small></div>
+            <h1>System Control</h1>
+            <div class="date">Smart Sweep overview</div>
+        </div>
+        <div class="content">
+            <div class="cards">
+                <div class="card"><div class="card-title">TOTAL USERS</div><div class="number">8</div><div class="note">All system accounts</div></div>
+                <div class="card"><div class="card-title">STAFF</div><div class="number">5</div><div class="note">Administrator, dispatcher, drivers and accountant</div></div>
+                <div class="card"><div class="card-title">RESIDENTS</div><div class="number">3</div><div class="note">Resident accounts</div></div>
+                <div class="card"><div class="card-title">SMART BINS</div><div class="number">12</div><div class="note">Registered bins</div></div>
+                <div class="card"><div class="card-title">OPEN ALERTS</div><div class="number red">3</div><div class="note">Waiting for action</div></div>
+                <div class="card"><div class="card-title">PLANNED ROUTES</div><div class="number">1</div><div class="note">Ready to begin</div></div>
+                <div class="card"><div class="card-title">IN PROGRESS</div><div class="number orange">1</div><div class="note">Currently on the road</div></div>
+                <div class="card"><div class="card-title">UNPAID INVOICES</div><div class="number orange">2</div><div class="note">Need follow-up</div></div>
+            </div>
+
+            <div class="box">
+                <div class="box-head">
+                    <h2>System Users</h2>
+                </div>
+                <table>
+                    <tr><th>NAME</th><th>USERNAME</th><th>ROLE</th><th>STATUS</th></tr>
+                    <tr><td>Ryan Wachira</td><td>admin</td><td>Administrator</td><td><span class="badge">Active</span></td></tr>
+                    <tr><td>David Kamau</td><td>dkamau</td><td>Dispatcher</td><td><span class="badge">Active</span></td></tr>
+                    <tr><td>James Mwangi</td><td>jmwangi</td><td>Collection Driver</td><td><span class="badge">Active</span></td></tr>
+                    <tr><td>Peter Otieno</td><td>potieno</td><td>Collection Driver</td><td><span class="badge">Active</span></td></tr>
+                    <tr><td>Ann Wambui</td><td>awambwi</td><td>Accountant</td><td><span class="badge">Active</span></td></tr>
+                    <tr><td>Grace Achieng</td><td>gachieng</td><td>Resident</td><td><span class="badge">Active</span></td></tr>
+                    <tr><td>Faith Njeri</td><td>fnjeri</td><td>Resident</td><td><span class="badge orange">Unpaid Invoice</span></td></tr>
+                    <tr><td>John Kiprop</td><td>jkiprop</td><td>Resident</td><td><span class="badge">Active</span></td></tr>
+                </table>
+            </div>
+
+            <div class="box">
+                <div class="box-head">
+                    <h2>Open Alerts</h2>
+                </div>
+                <table>
+                    <tr><th>ALERT</th><th>BIN / ROUTE</th><th>DETAIL</th><th>STATUS</th></tr>
+                    <tr><td>AL-1042</td><td>NRB-001 — Kilimani</td><td>Bin fill level reached 92%</td><td><span class="badge red">Waiting</span></td></tr>
+                    <tr><td>AL-1041</td><td>NRB-004 — Ruaka</td><td>Bin fill level reached 85%</td><td><span class="badge red">Waiting</span></td></tr>
+                    <tr><td>AL-1040</td><td>Route R-03 — Kasarani</td><td>Driver reported a 25-minute delay</td><td><span class="badge orange">Waiting</span></td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="js/current_user.js" defer></script>
+</body>
+</html>

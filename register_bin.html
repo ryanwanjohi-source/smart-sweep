@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register a Bin — Smart Sweep</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="login-page">
+        <div class="login-box">
+            <img class="login-logo" src="img/smart-sweep-logo.png" alt="Smart Sweep - Smart Waste Management">
+
+            <h1>Register a new bin</h1>
+            <p class="sub">Enter the bin details below. A unique bin code will be assigned automatically.</p>
+
+            <form action="new_bin.php" method="post">
+                <div class="field">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" name="location" maxlength="120"
+                           placeholder="e.g. Kilimani, Yaya Centre" required>
+                </div>
+                <div class="field">
+                    <label for="waste_type">Waste type</label>
+                    <select id="waste_type" name="waste_type" required>
+                        <option value="">Choose a waste type</option>
+                        <option value="General">General</option>
+                        <option value="Dry Recyclables">Dry Recyclables</option>
+                        <option value="Wet Organic">Wet Organic</option>
+                        <option value="Metallic">Metallic</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Register Bin</button>
+            </form>
+
+            <div class="login-links">
+                <a href="bins.html">Back to Smart Bins</a>
+                <a href="logout.html" class="right">Sign out</a>
+            </div>
+        </div>
+    </div>
+    <script src="js/current_user.js" defer></script>
+</body>
+</html>

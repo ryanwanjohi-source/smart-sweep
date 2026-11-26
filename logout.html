@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signing out — Smart Sweep</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+    <div class="login-box">
+        <img class="login-logo" src="img/smart-sweep-logo.png" alt="Smart Sweep - Smart Waste Management">
+        <h1>Signing out</h1>
+        <p class="sub">Returning to the login page…</p>
+        <noscript>
+            <p>JavaScript is required to clear the current actor.</p>
+            <a href="login.html">Return to login</a>
+        </noscript>
+    </div>
+    <script>
+        sessionStorage.removeItem('smartSweepName');
+        sessionStorage.removeItem('smartSweepRole');
+        window.location.replace('login.html');
+    </script>
+</body>
+</html>

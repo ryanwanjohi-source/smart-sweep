@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register New User — Smart Sweep</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="login-page">
+        <div class="login-box">
+            <img class="login-logo" src="img/smart-sweep-logo.png" alt="Smart Sweep - Smart Waste Management">
+
+            <h1>Register a new resident</h1>
+            <p class="sub">Enter the resident's details to create an account.</p>
+
+            <form action="register.php" method="post">
+                <div class="field">
+                    <label for="fullname">Full name</label>
+                    <input type="text" id="fullname" name="fullname" maxlength="100" autocomplete="name" required>
+                </div>
+                <div class="field">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" maxlength="50" autocomplete="username" required>
+                </div>
+                <div class="field">
+                    <label for="phone">Phone number</label>
+                    <input type="tel" id="phone" name="phone" maxlength="20" autocomplete="tel" required>
+                </div>
+                <div class="field">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email" maxlength="254" autocomplete="email" required>
+                </div>
+                <div class="field">
+                    <label for="estate">Estate / Area</label>
+                    <input type="text" id="estate" name="estate" maxlength="80" required>
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+                </div>
+                <div class="field">
+                    <label for="confirm">Confirm password</label>
+                    <input type="password" id="confirm" name="confirm" minlength="8" maxlength="72" autocomplete="new-password" required>
+                </div>
+                <button type="submit" class="btn">Create Resident</button>
+            </form>
+
+            <div class="login-links">
+                <a href="users.html">Back to Users</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

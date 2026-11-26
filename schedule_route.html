@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule a Route — Smart Sweep</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="login-page">
+        <div class="login-box">
+            <img class="login-logo" src="img/smart-sweep-logo.png" alt="Smart Sweep - Smart Waste Management">
+
+            <h1>Schedule a new route</h1>
+            <p class="sub">Add the route, assign a driver and vehicle, and list the stops in visit order.</p>
+
+            <form action="http://127.0.0.1:8000/schedule_route.php" method="post">
+                <div class="field">
+                    <label for="name">Route name</label>
+                    <input type="text" id="name" name="name" maxlength="120"
+                           placeholder="e.g. Kilimani Collection Round" required>
+                </div>
+                <div class="field">
+                    <label for="driver">Driver</label>
+                    <input type="text" id="driver" name="driver" maxlength="60"
+                           placeholder="e.g. J. Mwangi" required>
+                </div>
+                <div class="field">
+                    <label for="vehicle">Vehicle</label>
+                    <input type="text" id="vehicle" name="vehicle" maxlength="20"
+                           placeholder="e.g. KDL 452B" required>
+                </div>
+                <div class="field">
+                    <label for="stops">Stops, in visit order</label>
+                    <textarea id="stops" name="stops" maxlength="255" rows="4"
+                              placeholder="Depot -> NRB-001 -> NRB-004 -> Dandora Dumpsite"
+                              required></textarea>
+                </div>
+                <button type="submit" class="btn">Schedule Route</button>
+            </form>
+
+            <div class="login-links">
+                <a href="routes.html">Back to Routes</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

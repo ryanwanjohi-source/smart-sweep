@@ -16,23 +16,16 @@
     <!-- The left side menu (same on every page) -->
     <div class="sidebar">
         <div class="logo">
-            <div class="logo-box">S</div>
+            <img class="logo-img" src="img/smart-sweep-logo.png" alt="Smart Sweep logo">
             <div class="logo-name">Smart Sweep</div>
             <div class="logo-small">Garbage Management</div>
         </div>
         <div class="menu">
-            <div class="menu-title">MENU</div>
-            <a href="dashboard.html">Dashboard</a>
-            <a href="about.html">About</a>
-            <a href="bins.html">Smart Bins</a>
-            <a href="alerts.html">Alerts <span class="count">3</span></a>
+            <div class="menu-title">COLLECTION DRIVER</div>
             <a href="routes.html" class="active">Routes</a>
-            <a href="checkpoints.html">Checkpoints</a>
-            <a href="reports.html">Reports</a>
-            <a href="users.html">Users</a>
         </div>
         <div class="logout">
-            <a href="login.html">Log Out</a>
+            <a href="logout.html">Sign out</a>
         </div>
     </div>
 
@@ -48,35 +41,35 @@
             <!-- The four number cards -->
             <div class="cards">
                 <div class="card">
-                    <div class="card-title">ROUTES TODAY</div>
-                    <div class="number">6</div>
-                    <div class="note">Planned by the route optimiser</div>
+                    <div class="card-title">MY ROUTES</div>
+                    <div class="number" id="driver-route-count">0</div>
+                    <div class="note">Assigned to your driver account</div>
                 </div>
                 <div class="card">
                     <div class="card-title">COMPLETED</div>
-                    <div class="number">4</div>
-                    <div class="note">All stops emptied</div>
+                    <div class="number" id="driver-completed-count">0</div>
+                    <div class="note">Your completed routes</div>
                 </div>
                 <div class="card">
                     <div class="card-title">IN PROGRESS</div>
-                    <div class="number orange">2</div>
-                    <div class="note">Trucks are on the road</div>
+                    <div class="number orange" id="driver-progress-count">0</div>
+                    <div class="note">Your active routes</div>
                 </div>
                 <div class="card">
-                    <div class="card-title">DISTANCE SAVED</div>
-                    <div class="number">31 km</div>
-                    <div class="note">Compared to fixed rounds</div>
+                    <div class="card-title">PLANNED</div>
+                    <div class="number" id="driver-planned-count">0</div>
+                    <div class="note">Waiting to start</div>
                 </div>
             </div>
 
             <!-- One box per route.
                  The stops are listed in the order the driver visits them. -->
 
-            <div class="box">
+            <div class="box" data-route-card="R-05">
                 <div class="route-head">
                     <span class="rname">Route R-05 — Kilimani &amp; Ruaka Pickups</span>
                     <span class="badge orange">Planned</span>
-                    <div class="small grey-text">Driver: P. Otieno · Vehicle: KDL 452B · Starts 10:30 · Covers the two full bins from today's alerts</div>
+                    <div class="small grey-text">Driver: <span data-route-code="R-05" data-default-driver="Peter Otieno">P. Otieno</span> · Vehicle: KDL 452B · Starts 10:30 · Covers the two full bins from today's alerts</div>
                 </div>
                 <div class="stops">
                     <span class="stop">Depot</span> <span class="arrow">→</span>
@@ -87,11 +80,11 @@
                 </div>
             </div>
 
-            <div class="box">
+            <div class="box" data-route-card="R-03">
                 <div class="route-head">
                     <span class="rname">Route R-03 — Kasarani Round</span>
                     <span class="badge blue">In Progress</span>
-                    <div class="small grey-text">Driver: J. Mwangi · Vehicle: KCX 219A · Started 07:40 · Delayed 25 min (reported by the driver)</div>
+                    <div class="small grey-text">Driver: <span data-route-code="R-03" data-default-driver="James Mwangi">J. Mwangi</span> · Vehicle: KCX 219A · Started 07:40 · Delayed 25 min (reported by the driver)</div>
                 </div>
                 <div class="stops">
                     <span class="stop">Depot</span> <span class="arrow">→</span>
@@ -101,11 +94,11 @@
                 </div>
             </div>
 
-            <div class="box">
+            <div class="box" data-route-card="R-02">
                 <div class="route-head">
                     <span class="rname">Route R-02 — Westlands Round</span>
                     <span class="badge">Completed</span>
-                    <div class="small grey-text">Driver: M. Njoroge · Vehicle: KDL 907C · Finished 08:20 · 6 bins emptied</div>
+                    <div class="small grey-text">Driver: <span data-route-code="R-02" data-default-driver="M. Njoroge">M. Njoroge</span> · Vehicle: KDL 907C · Finished 08:20 · 6 bins emptied</div>
                 </div>
                 <div class="stops">
                     <span class="stop">Depot</span> <span class="arrow">→</span>
@@ -115,11 +108,11 @@
                 </div>
             </div>
 
-            <div class="box">
+            <div class="box" data-route-card="R-01">
                 <div class="route-head">
                     <span class="rname">Route R-01 — Karen &amp; South C Round</span>
                     <span class="badge">Completed</span>
-                    <div class="small grey-text">Driver: P. Otieno · Vehicle: KDL 452B · Finished 07:55 · 5 bins emptied</div>
+                    <div class="small grey-text">Driver: <span data-route-code="R-01" data-default-driver="Peter Otieno">P. Otieno</span> · Vehicle: KDL 452B · Finished 07:55 · 5 bins emptied</div>
                 </div>
                 <div class="stops">
                     <span class="stop">Depot</span> <span class="arrow">→</span>
@@ -130,11 +123,13 @@
                 </div>
             </div>
 
-            <p class="foot-note">Routes are calculated from live fill levels, so trucks only visit bins that need emptying.</p>
+            <p id="no-driver-routes" class="foot-note" hidden>No routes are currently assigned to you.</p>
 
         </div>
     </div>
 </div>
 
+<script src="js/current_user.js" defer></script>
+<script src="js/route_assignments.js" defer></script>
 </body>
 </html>

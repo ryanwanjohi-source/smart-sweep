@@ -7,7 +7,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Users — Smart Sweep</title>
+    <title>Users Smart Sweep</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -17,7 +17,7 @@
     <!-- The left side menu (same on every page) -->
     <div class="sidebar">
         <div class="logo">
-            <div class="logo-box">S</div>
+            <img class="logo-img" src="img/smart-sweep-logo.png" alt="Smart Sweep logo">
             <div class="logo-name">Smart Sweep</div>
             <div class="logo-small">Garbage Management</div>
         </div>
@@ -28,12 +28,13 @@
             <a href="bins.html">Smart Bins</a>
             <a href="alerts.html">Alerts <span class="count">3</span></a>
             <a href="routes.html">Routes</a>
-            <a href="checkpoints.html">Checkpoints</a>
+             <a href="pay.html">Pay Invoice</a>
+            <a href="reviews.html">reviews</a>
             <a href="reports.html">Reports</a>
             <a href="users.html" class="active">Users</a>
         </div>
         <div class="logout">
-            <a href="login.html">Log Out</a>
+            <a href="logout.html">Sign out</a>
         </div>
     </div>
 
@@ -75,7 +76,7 @@
             <div class="box">
                 <div class="box-head">
                     <h2>System Users</h2>
-                    <span class="right"><a href="#">+ Register a new user</a></span>
+                    <span class="right"><a href="new_user.html">+ Register a new user</a></span>
                 </div>
                 <table>
                     <tr>
@@ -98,5 +99,6 @@
     </div>
 </div>
 
+<script src="js/current_user.js" defer></script>
 </body>
 </html>
