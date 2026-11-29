@@ -1,6 +1,13 @@
 <!DOCTYPE html>
+<<<<<<< HEAD
 <!-- Smart Sweep — Pay an Invoice page. Payments are recorded by
      api/payments.php in demo mode; no external payment gateway is connected. -->
+=======
+<!-- Smart Sweep — Pay an Invoice page.
+     The front end of the Payments API (api/payments.php):
+     find an invoice, choose how to pay — M-Pesa, PayBill,
+     Bank Transfer or Cash — and the API does the rest. -->
+>>>>>>> 1e170ceb794bda5a58922394180a273a09e93407
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -15,11 +22,16 @@
     <!-- The left side menu (same on every page) -->
     <div class="sidebar">
         <div class="logo">
+<<<<<<< HEAD
             <img class="logo-img" src="img/smart-sweep-logo.png" alt="Smart Sweep logo">
+=======
+            <img class="logo-img" src="img/smart-sweep-logo-mark.png" alt="Smart Sweep logo">
+>>>>>>> 1e170ceb794bda5a58922394180a273a09e93407
             <div class="logo-name">Smart Sweep</div>
             <div class="logo-small">Garbage Management</div>
         </div>
         <div class="menu">
+<<<<<<< HEAD
             <div class="menu-title">RESIDENT</div>
             <a href="dashboard.html">Dashboard</a>
             <a href="bins.html">Smart Bins</a>
@@ -28,6 +40,21 @@
         </div>
         <div class="logout">
             <a href="logout.html">Sign out</a>
+=======
+            <div class="menu-title">MENU</div>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="about.html">About</a>
+            <a href="bins.html">Smart Bins</a>
+            <a href="alerts.html">Alerts <span class="count">3</span></a>
+            <a href="routes.html">Routes</a>
+            <a href="reports.html">Reports</a>
+            <a href="pay.html" class="active">Pay Invoice</a>
+            <a href="reviews.html">Reviews</a>
+            <a href="users.html">Users</a>
+        </div>
+        <div class="logout">
+            <a href="login.html">Log Out</a>
+>>>>>>> 1e170ceb794bda5a58922394180a273a09e93407
         </div>
     </div>
 
@@ -67,6 +94,7 @@
                 <div id="fieldsMpesa">
                     <p>M-Pesa phone number<br>
                     <input type="text" id="phone" placeholder="e.g. 0712 345 678" style="width:260px"></p>
+<<<<<<< HEAD
                     <p class="foot-note">Demo mode only: no M-Pesa prompt will be sent and no real money moves. The payment will be recorded as pending for accountant review.</p>
                 </div>
 
@@ -80,6 +108,26 @@
 
                 <div id="fieldsCash" style="display:none">
                     <p class="foot-note">Demo mode only: continuing records a simulated cash payment as received. No real money moves.</p>
+=======
+                    <p class="foot-note">You will get an M-Pesa prompt on this phone — enter your PIN to pay.</p>
+                </div>
+
+                <div id="fieldsPaybill" style="display:none">
+                    <p class="foot-note">Pay on your phone with Lipa na M-Pesa → PayBill. When you continue,
+                    the API gives you the business number — your account number is your invoice code.
+                    The payment completes when Safaricom confirms it.</p>
+                </div>
+
+                <div id="fieldsBank" style="display:none">
+                    <p class="foot-note">When you continue, the API gives you the Smart Sweep bank account
+                    and a reference to quote on the transfer. The Accountant confirms the payment
+                    once the transfer lands.</p>
+                </div>
+
+                <div id="fieldsCash" style="display:none">
+                    <p class="foot-note">Pay at the Smart Sweep office. The payment is recorded as
+                    received as soon as you continue.</p>
+>>>>>>> 1e170ceb794bda5a58922394180a273a09e93407
                 </div>
 
                 <p><button class="btn" id="payBtn" type="button">Pay now</button></p>
@@ -93,7 +141,12 @@
                 <div id="result"></div>
             </div>
 
+<<<<<<< HEAD
             <p class="foot-note">Payments are recorded by the Smart Sweep API in demo mode; no real money moves. <span id="modeNote"></span></p>
+=======
+            <p class="foot-note">Payments are handled by the Smart Sweep Payments API (api/payments.php),
+            which accepts M-Pesa, M-Pesa PayBill, Bank Transfer and Cash. <span id="modeNote"></span></p>
+>>>>>>> 1e170ceb794bda5a58922394180a273a09e93407
 
         </div>
     </div>
@@ -185,6 +238,11 @@ document.getElementById('payBtn').onclick = function () {
 };
 </script>
 
+<<<<<<< HEAD
 <script src="js/current_user.js" defer></script>
 </body>
 </html>
+=======
+</body>
+</html>
+>>>>>>> 1e170ceb794bda5a58922394180a273a09e93407
