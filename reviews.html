@@ -17,16 +17,11 @@
     <!-- The left side menu (same on every page) -->
     <div class="sidebar">
         <div class="logo">
-<<<<<<< HEAD
             <img class="logo-img" src="img/smart-sweep-logo.png" alt="Smart Sweep logo">
-=======
-            <img class="logo-img" src="img/smart-sweep-logo-mark.png" alt="Smart Sweep logo">
->>>>>>> 1e170ceb794bda5a58922394180a273a09e93407
             <div class="logo-name">Smart Sweep</div>
             <div class="logo-small">Garbage Management</div>
         </div>
         <div class="menu">
-<<<<<<< HEAD
             <div class="menu-title">RESIDENT</div>
             <a href="dashboard.html">Dashboard</a>
             <a href="bins.html">Smart Bins</a>
@@ -35,21 +30,6 @@
         </div>
         <div class="logout">
             <a href="logout.html">Sign out</a>
-=======
-            <div class="menu-title">MENU</div>
-            <a href="dashboard.html">Dashboard</a>
-            <a href="about.html">About</a>
-            <a href="bins.html">Smart Bins</a>
-            <a href="alerts.html">Alerts <span class="count">3</span></a>
-            <a href="routes.html">Routes</a>
-            <a href="reports.html">Reports</a>
-            <a href="pay.html">Pay Invoice</a>
-            <a href="reviews.html" class="active">Reviews</a>
-            <a href="users.html">Users</a>
-        </div>
-        <div class="logout">
-            <a href="login.html">Log Out</a>
->>>>>>> 1e170ceb794bda5a58922394180a273a09e93407
         </div>
     </div>
 
@@ -90,15 +70,10 @@
             <div class="box">
                 <div class="box-head">
                     <h2>What residents say</h2>
-<<<<<<< HEAD
                     <button class="btn right" id="download-reviews" type="button">Download reviews (CSV)</button>
                 </div>
                 <div id="reviewList"><p>Loading reviews…</p></div>
                 <div id="downloadResult" role="status" aria-live="polite"></div>
-=======
-                </div>
-                <div id="reviewList"><p>Loading reviews…</p></div>
->>>>>>> 1e170ceb794bda5a58922394180a273a09e93407
             </div>
 
             <p class="foot-note">Reviews are handled by the Smart Sweep Reviews API (api/reviews.php).
@@ -117,27 +92,19 @@ function stars(n) {
     return s;
 }
 
-<<<<<<< HEAD
 function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, function (character) {
         return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character];
     });
 }
-
-=======
->>>>>>> 1e170ceb794bda5a58922394180a273a09e93407
 function loadReviews() {
     fetch(API)
         .then(function (r) { return r.json(); })
         .then(function (d) {
-<<<<<<< HEAD
             if (!d.success) {
                 document.getElementById('reviewList').textContent = d.message || 'Reviews could not be loaded.';
                 return;
             }
-=======
-            if (!d.success) return;
->>>>>>> 1e170ceb794bda5a58922394180a273a09e93407
             document.getElementById('averageNote').textContent =
                 d.total ? 'Average rating ' + d.average + ' out of 5, from ' + d.total + ' reviews' : '';
             if (!d.reviews.length) {
@@ -146,14 +113,9 @@ function loadReviews() {
             }
             var html = '<table><tr><th>RESIDENT</th><th>ESTATE</th><th>RATING</th><th>REVIEW</th><th>DATE</th></tr>';
             d.reviews.forEach(function (r) {
-<<<<<<< HEAD
                 html += '<tr><td><b>' + escapeHtml(r.resident) + '</b></td><td>' + escapeHtml(r.estate) + '</td><td>' +
                     stars(Number(r.rating)) + '</td><td>' + escapeHtml(r.message) + '</td><td>' +
                     escapeHtml(r.date) + '</td></tr>';
-=======
-                html += '<tr><td><b>' + r.resident + '</b></td><td>' + r.estate + '</td><td>' +
-                    stars(r.rating) + '</td><td>' + r.message + '</td><td>' + r.date + '</td></tr>';
->>>>>>> 1e170ceb794bda5a58922394180a273a09e93407
             });
             document.getElementById('reviewList').innerHTML = html + '</table>';
         })
@@ -173,11 +135,7 @@ document.getElementById('sendBtn').onclick = function () {
     fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
         .then(function (r) { return r.json(); })
         .then(function (d) {
-<<<<<<< HEAD
             document.getElementById('sendResult').textContent = d.message;
-=======
-            document.getElementById('sendResult').innerHTML = '<p><b>' + d.message + '</b></p>';
->>>>>>> 1e170ceb794bda5a58922394180a273a09e93407
             if (d.success) {
                 document.getElementById('rMessage').value = '';
                 loadReviews();
@@ -189,7 +147,6 @@ document.getElementById('sendBtn').onclick = function () {
         });
 };
 
-<<<<<<< HEAD
 document.getElementById('download-reviews').onclick = function () {
     var button = this;
     var result = document.getElementById('downloadResult');
@@ -244,10 +201,3 @@ loadReviews();
 <script src="js/current_user.js" defer></script>
 </body>
 </html>
-=======
-loadReviews();
-</script>
-
-</body>
-</html>
->>>>>>> 1e170ceb794bda5a58922394180a273a09e93407
