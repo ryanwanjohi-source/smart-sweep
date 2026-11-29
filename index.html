@@ -1,46 +1,118 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>Ereteti Dairy Sacco</title>
-<link rel="stylesheet" href="/styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Sweep — Smart Waste Management</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/require_php_server.js"></script>
 </head>
-<body style="background-color: #f0f0f0;">
-    <header>
-        <h1> Ereteti Dairy Sacco</h1>
-        <p>Milk collected twice a day, on three routes out of Ngong.</p>
-        <nav>
-            <a href="/index.html">Home</a>
-            <a href="/about.html">About</a>
-            <a href="/routes.html">Our routes</a>
-            <a href="/contact.html">Contact</a>
-            <a href="/register.html">Join</a>
-             <a href="/deliveries.html">Deliveries</a>
+<body class="landing-page">
+    <header class="site-header">
+        <a class="site-brand" href="index.html" aria-label="Smart Sweep home">
+            <img class="site-logo" src="img/smart-sweep-logo.png" alt="">
+            <span>Smart Sweep</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="login.html">Log in</a>
+            <a href="signup.html" class="btn">Register</a>
         </nav>
     </header>
-    <h2>Milk collected twice a day, paid once a month</h2>
 
-    <p>Ereteti Dairy Sacco has collected milk on the Ngong road
-              since 1998. Around eight hundred farmers deliver to us
-    twice a day, and we pay for every accepted litre once a month.</p>
-    <p>Any farmer on one of our three routes may join. You need a
-              national ID and a bank account, and you may deliver from
-              the day your membership number is issued.</p>
-    
-              <h2>Where we collect</h2>
+    <main class="landing-main">
+        <section class="landing-hero">
+            <div>
+                <p class="hero-eyebrow">SMART WASTE MANAGEMENT</p>
+                <h1>A cleaner estate starts with smarter collection.</h1>
+                <p class="hero-description">
+                    Monitor smart bins, track collection routes and keep residents,
+                    drivers and administrators connected in one simple system.
+                </p>
+                <div class="hero-actions">
+                    <a class="btn" href="login.html">Open the system</a>
+                    <a class="btn btn-white" href="signup.html">Register as a resident</a>
+                </div>
+            </div>
+            <div class="hero-logo" aria-hidden="true">
+                <img src="img/smart-sweep-logo.png" alt="">
+            </div>
+        </section>
 
-              <ul>
-                
-                    <li><a href="/routes.html#kiserian"> Kiserian route</a></li>
-                    <li><a href="/routes.html#ngong"> Ngong route</a></li>
-                    <li><a href="/routes.html#rongai"> Rongai route</a>
-                </li>
-              </ul>
-        <img src="/images/collection-centre.jpg" width = "400" height = "300" alt="Farmers queuing with churns at the Kiserian centre">
-        <footer>
-    <p>Ereteti Dairy Sacco, PO Box 4021, Ngong.</p>
-    <p>Site built by Francis Gideon, DBT Year 1, 2026.</p>
-</footer>
+        <section class="about-section" aria-labelledby="about-heading">
+            <div class="about-copy">
+                <p class="hero-eyebrow">BUILT FOR EVERYDAY COLLECTION</p>
+                <h2 id="about-heading">Visibility from the bin to the collection route.</h2>
+                <p>
+                    Smart Sweep brings live bin fill levels, route planning and
+                    resident communication together so waste can be collected
+                    at the right place and the right time.
+                </p>
+                <p>
+                    Staff can coordinate daily operations while residents can
+                    register bins, view invoices and share feedback.
+                </p>
+            </div>
+            <aside class="about-audience">
+                <h3>Designed for</h3>
+                <ul>
+                    <li>Residents and estate communities</li>
+                    <li>Collection drivers and dispatchers</li>
+                    <li>Administrators and accounts teams</li>
+                </ul>
+            </aside>
+        </section>
+
+        <section class="features-section" aria-labelledby="features-heading">
+            <div class="section-heading">
+                <p class="hero-eyebrow">PLATFORM FEATURES</p>
+                <h2 id="features-heading">Everything needed for a reliable collection service</h2>
+                <p>Clear information for teams and residents at every step.</p>
+            </div>
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <span class="feature-number">01</span>
+                    <h3>Live bin monitoring</h3>
+                    <p>Check fill levels and identify bins that need collection.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-number">02</span>
+                    <h3>Route coordination</h3>
+                    <p>Plan routes and keep drivers and dispatchers in sync.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-number">03</span>
+                    <h3>Simple billing</h3>
+                    <p>Register smart bins and track invoices and payments.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-number">04</span>
+                    <h3>Resident feedback</h3>
+                    <p>Share reviews and report issues with the collection service.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <span>Smart Sweep · Smart garbage collection for Nairobi estates</span>
+        <span>Cleaner communities, coordinated collections.</span>
+    </footer>
+    <script>
+        const savedRole = sessionStorage.getItem('smartSweepRole')
+            ?? localStorage.getItem('smartSweepRole');
+        const savedName = sessionStorage.getItem('smartSweepName')
+            ?? localStorage.getItem('smartSweepName');
+        const rolePages = {
+            Administrator: 'admin.html',
+            Dispatcher: 'dispatcher.html',
+            'Collection Driver': 'routes.html',
+            Accountant: 'reports.html',
+            Resident: 'dashboard.html'
+        };
+        if (savedName && rolePages[savedRole]) {
+            window.location.replace(rolePages[savedRole]);
+        }
+    </script>
 </body>
-
 </html>
