@@ -6,9 +6,8 @@
 2. Double-click `run_smart_sweep.bat`. It starts the PHP development server and opens the homepage. If you open a login or registration page through VS Code Live Server or as a local file, it redirects to the PHP server on port 8000.
 3. If the browser does not open automatically, copy and open one of these addresses:
 
-   - Host:  http://127.0.0.1:8000/login.html 
-   - Homepage: `http://127.0.0.1:8000/index.html`
-   - Login: `http://127.0.0.1:8000/login.html`
+   - **Smart Sweep homepage (start here):** [http://127.0.0.1:8000/index.html](http://127.0.0.1:8000/index.html) — links to login and resident registration; demo account logins are listed below.
+   - Login directly: [http://127.0.0.1:8000/login.html](http://127.0.0.1:8000/login.html)
    - Routes: `http://127.0.0.1:8000/routes.html`
    - Schedule a route: `http://127.0.0.1:8000/schedule_route.html`
 
