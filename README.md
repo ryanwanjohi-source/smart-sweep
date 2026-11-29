@@ -33,6 +33,8 @@ Log in with the email address and password saved on your user account. These loc
 
 These are demo-only credentials; replace them before any production deployment. Staff accounts are pre-registered; only residents can create accounts from **Register as a resident**. Passwords are checked against the stored password hash.
 
+On the login page, select **Keep me logged in on this device** to remember the signed-in account in this browser and return to its role home page on future visits. The browser stores the account name, email and role, not the password. **Sign out** clears the remembered account. This is demo convenience only; the app's role checks are not production authentication.
+
 For an existing database created before email login and bin invoices, add these columns once in phpMyAdmin. This preserves current records; skip any columns that already exist:
 
 ```sql
