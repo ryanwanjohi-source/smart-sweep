@@ -37,6 +37,8 @@ The full database seed in `smart_sweep.sql` creates these accounts on a fresh in
 
 On the login page, select **Keep me logged in on this device** to remember the signed-in account in this browser and return to its role home page on future visits. The browser stores the account name, email and role, not the password. **Sign out** clears the remembered account. This is demo convenience only; the app's role checks are not production authentication.
 
+To sign in as a demo character, choose them from the **Choose a demo character** menu on the login page; their email and password will be filled in for you. You can use this to switch characters as well.
+
 For an existing database created before email login and bin invoices, add these columns once in phpMyAdmin. This preserves current records; skip any columns that already exist:
 
 ```sql

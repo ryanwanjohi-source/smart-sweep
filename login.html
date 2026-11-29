@@ -24,6 +24,21 @@
 
             <form id="login-form" action="login.php" method="post">
                 <div class="field">
+                    <label for="demo-account">Choose a demo character</label>
+                    <select id="demo-account">
+                        <option value="">Select a character to fill in their login</option>
+                        <option value="admin@smartsweep.test">Ryan Wachira — Administrator</option>
+                        <option value="dkamau@smartsweep.test">David Kamau — Dispatcher</option>
+                        <option value="jmwangi@smartsweep.test">James Mwangi — Collection Driver</option>
+                        <option value="potieno@smartsweep.test">Peter Otieno — Collection Driver</option>
+                        <option value="awambui@smartsweep.test">Ann Wambui — Accountant</option>
+                        <option value="gachieng@smartsweep.test">Grace Achieng — Resident</option>
+                        <option value="fnjeri@smartsweep.test">Faith Njeri — Resident</option>
+                        <option value="jkiprop@smartsweep.test">John Kiprop — Resident</option>
+                    </select>
+                </div>
+                <p class="demo">Demo accounts are for local testing. Choosing a character fills in their email and password.</p>
+                <div class="field">
                     <label for="email">Email address</label>
                     <input type="email" id="email" name="email" placeholder="Enter your email address" maxlength="254" autocomplete="email" required>
                 </div>

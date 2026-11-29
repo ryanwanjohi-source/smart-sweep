@@ -9,18 +9,28 @@ const rolePages = {
     Resident: 'dashboard.html',
 };
 
-function getSavedSession() {
-    return {
-        name: sessionStorage.getItem('smartSweepName') ?? localStorage.getItem('smartSweepName'),
-        role: sessionStorage.getItem('smartSweepRole') ?? localStorage.getItem('smartSweepRole'),
-        email: sessionStorage.getItem('smartSweepEmail') ?? localStorage.getItem('smartSweepEmail'),
-    };
-}
+const demoAccounts = {
+    'admin@smartsweep.test': 'AdminDemo2026!',
+    'dkamau@smartsweep.test': 'DavidDemo2026!',
+    'jmwangi@smartsweep.test': 'JamesDemo2026!',
+    'potieno@smartsweep.test': 'PeterDemo2026!',
+    'awambui@smartsweep.test': 'AnnDemo2026!',
+    'gachieng@smartsweep.test': 'GraceDemo2026!',
+    'fnjeri@smartsweep.test': 'FaithDemo2026!',
+    'jkiprop@smartsweep.test': 'JohnDemo2026!',
+};
 
-const savedSession = getSavedSession();
-if (savedSession.name && savedSession.role && rolePages[savedSession.role]) {
-    window.location.replace(rolePages[savedSession.role]);
-}
+const demoAccountSelect = document.getElementById('demo-account');
+demoAccountSelect?.addEventListener('change', () => {
+    const email = demoAccountSelect.value;
+    const password = demoAccounts[email];
+    if (!password) {
+        return;
+    }
+
+    document.getElementById('email').value = email;
+    document.getElementById('password').value = password;
+});
 
 loginForm.addEventListener('submit', async (event) => {
     event.preventDefault();
