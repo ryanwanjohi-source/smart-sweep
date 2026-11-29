@@ -1,162 +1,54 @@
 <!DOCTYPE html>
-<!-- Smart Sweep — Routes page.
-     A route is one trip by one truck. Each route has an ordered
-     list of stops — the bins the driver empties, in order. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Routes — Smart Sweep</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>Our routes - Ereteti Dairy Sacco</title>
 </head>
 <body>
+     <header>
+        <h1> Ereteti Dairy Sacco</h1>
+        <p>Milk collected twice a day, on three routes out of Ngong.</p>
+        <nav>
+            <a href="/index.html">Home</a>
+            <a href="/about.html">About</a>
+            <a href="/routes.html">Our routes</a>
+            <a href="/contact.html">Contact</a>
+            <a href="/register.html">Join</a>
+            <a href="/deliveries.html">Deliveries</a>
+        </nav>
+    </header>
+    <section id="kiserian">
+        <h2>Kiserian Route</h2>
+        <p>The lorry runs from 6.30am and again from 4.00pm.</p>
+        <ul>
+            <li>Olepolos centre</li>
+            <li>Kandisi centre</li>
+        </ul>
+    </section>
 
-<div class="page">
+    <section id="ngong">
+        <h2> Ngong route</h2>
+        <p>The lorry runs from 6.00am and again from 3.30pm.</p>
+        <ul>
+            <li> Kibiko centre</li>
+            <li>Matasia centre</li>
+            <li>Oloolua centre</li>
+        </ul>
+    </section>
 
-    <!-- The left side menu (same on every page) -->
-    <div class="sidebar">
-        <div class="logo">
-<<<<<<< HEAD
-            <img class="logo-img" src="img/smart-sweep-logo.png" alt="Smart Sweep logo">
-=======
-            <img class="logo-img" src="img/smart-sweep-logo-mark.png" alt="Smart Sweep logo">
->>>>>>> 1e170ceb794bda5a58922394180a273a09e93407
-            <div class="logo-name">Smart Sweep</div>
-            <div class="logo-small">Garbage Management</div>
-        </div>
-        <div class="menu">
-            <div class="menu-title">COLLECTION DRIVER</div>
-            <a href="routes.html" class="active">Routes</a>
-<<<<<<< HEAD
-=======
-            <a href="reports.html">Reports</a>
-            <a href="pay.html">Pay Invoice</a>
-            <a href="users.html">Users</a>
->>>>>>> 1e170ceb794bda5a58922394180a273a09e93407
-        </div>
-        <div class="logout">
-            <a href="logout.html">Sign out</a>
-        </div>
-    </div>
-
-    <div class="main">
-        <div class="top">
-            <div class="user">David Kamau<small>Dispatcher</small></div>
-            <h1>Routes</h1>
-            <div class="date">Monday, 9 November 2026</div>
-        </div>
-
-        <div class="content">
-
-            <!-- The four number cards -->
-            <div class="cards">
-                <div class="card">
-                    <div class="card-title">MY ROUTES</div>
-                    <div class="number" id="driver-route-count">0</div>
-                    <div class="note">Assigned to your driver account</div>
-                </div>
-                <div class="card">
-                    <div class="card-title">COMPLETED</div>
-                    <div class="number" id="driver-completed-count">0</div>
-                    <div class="note">Your completed routes</div>
-                </div>
-                <div class="card">
-                    <div class="card-title">IN PROGRESS</div>
-                    <div class="number orange" id="driver-progress-count">0</div>
-                    <div class="note">Your active routes</div>
-                </div>
-                <div class="card">
-                    <div class="card-title">PLANNED</div>
-                    <div class="number" id="driver-planned-count">0</div>
-                    <div class="note">Waiting to start</div>
-                </div>
-            </div>
-
-            <!-- One box per route.
-                 The stops are listed in the order the driver visits them. -->
-
-            <div class="box" data-route-card="R-05">
-                <div class="route-head">
-                    <span class="rname">Route R-05 — Kilimani &amp; Ruaka Pickups</span>
-                    <span class="badge orange">Planned</span>
-                    <div class="small grey-text">Driver: <span data-route-code="R-05" data-default-driver="Peter Otieno">P. Otieno</span> · Vehicle: KDL 452B · Starts 10:30 · Covers the two full bins from today's alerts</div>
-                </div>
-                <div class="stops">
-                    <span class="stop">Depot</span> <span class="arrow">→</span>
-                    <span class="stop">NRB-001 Kilimani (92%)</span> <span class="arrow">→</span>
-                    <span class="stop">NRB-004 Ruaka (85%)</span> <span class="arrow">→</span>
-                    <span class="stop">NRB-009 Kileleshwa (54%)</span> <span class="arrow">→</span>
-                    <span class="stop">Dandora Dumpsite</span>
-                </div>
-                <div class="route-completion" data-route-completion="R-05" hidden>
-                    <button class="btn" type="button" data-complete-route="R-05">Notify dispatcher: task completed</button>
-                    <p class="small grey-text" data-completion-status="R-05" role="status" aria-live="polite"></p>
-                </div>
-            </div>
-
-            <div class="box" data-route-card="R-03">
-                <div class="route-head">
-                    <span class="rname">Route R-03 — Kasarani Round</span>
-                    <span class="badge blue">In Progress</span>
-                    <div class="small grey-text">Driver: <span data-route-code="R-03" data-default-driver="James Mwangi">J. Mwangi</span> · Vehicle: KCX 219A · Started 07:40 · Delayed 25 min (reported by the driver)</div>
-                </div>
-                <div class="stops">
-                    <span class="stop">Depot</span> <span class="arrow">→</span>
-                    <span class="stop">NRB-006 Kasarani (68%)</span> <span class="arrow">→</span>
-                    <span class="stop">NRB-011 Ruaraka (offline)</span> <span class="arrow">→</span>
-                    <span class="stop">Dandora Dumpsite</span>
-                </div>
-                <div class="route-completion" data-route-completion="R-03" hidden>
-                    <button class="btn" type="button" data-complete-route="R-03">Notify dispatcher: task completed</button>
-                    <p class="small grey-text" data-completion-status="R-03" role="status" aria-live="polite"></p>
-                </div>
-            </div>
-
-            <div class="box" data-route-card="R-02">
-                <div class="route-head">
-                    <span class="rname">Route R-02 — Westlands Round</span>
-                    <span class="badge">Completed</span>
-                    <div class="small grey-text">Driver: <span data-route-code="R-02" data-default-driver="M. Njoroge">M. Njoroge</span> · Vehicle: KDL 907C · Finished 08:20 · 6 bins emptied</div>
-                </div>
-                <div class="stops">
-                    <span class="stop">Depot</span> <span class="arrow">→</span>
-                    <span class="stop">NRB-002 Westlands (74%)</span> <span class="arrow">→</span>
-                    <span class="stop">NRB-008 Lavington (79%)</span> <span class="arrow">→</span>
-                    <span class="stop">Dandora Dumpsite</span>
-                </div>
-                <div class="route-completion" data-route-completion="R-02" hidden>
-                    <button class="btn" type="button" data-complete-route="R-02">Notify dispatcher: task completed</button>
-                    <p class="small grey-text" data-completion-status="R-02" role="status" aria-live="polite"></p>
-                </div>
-            </div>
-
-            <div class="box" data-route-card="R-01">
-                <div class="route-head">
-                    <span class="rname">Route R-01 — Karen &amp; South C Round</span>
-                    <span class="badge">Completed</span>
-                    <div class="small grey-text">Driver: <span data-route-code="R-01" data-default-driver="Peter Otieno">P. Otieno</span> · Vehicle: KDL 452B · Finished 07:55 · 5 bins emptied</div>
-                </div>
-                <div class="stops">
-                    <span class="stop">Depot</span> <span class="arrow">→</span>
-                    <span class="stop">NRB-003 Karen (41%)</span> <span class="arrow">→</span>
-                    <span class="stop">NRB-007 South C (37%)</span> <span class="arrow">→</span>
-                    <span class="stop">NRB-005 Embakasi (23%)</span> <span class="arrow">→</span>
-                    <span class="stop">Dandora Dumpsite</span>
-                </div>
-                <div class="route-completion" data-route-completion="R-01" hidden>
-                    <button class="btn" type="button" data-complete-route="R-01">Notify dispatcher: task completed</button>
-                    <p class="small grey-text" data-completion-status="R-01" role="status" aria-live="polite"></p>
-                </div>
-            </div>
-
-            <p id="no-driver-routes" class="foot-note" hidden>No routes are currently assigned to you.</p>
-
-        </div>
-    </div>
-</div>
-
-<script src="js/current_user.js" defer></script>
-<script src="js/route_assignments.js" defer></script>
-<script src="js/driver_completions.js" defer></script>
+    <section id="rongai">
+        <h2> Rongai route</h2>
+        <p>The lorry runs from 6.45am and again from 4.15pm.</p>
+        <ul>
+            <li>Nkaimurunya centre</li>
+            <li>Kware centre</li>
+        </ul>
+    </section>
+    <footer>
+    <p>Ereteti Dairy Sacco, PO Box 4021, Ngong.</p>
+    <p>Site built by Samuel Musyoka, DBT Year 1, 2026.</p>
+</footer>
 </body>
+
 </html>
