@@ -74,6 +74,21 @@
 
             <div class="box">
                 <div class="box-head">
+                    <h2>Driver Completion Messages</h2>
+                </div>
+                <div class="box-body">
+                    <p id="completion-messages-status" class="small grey-text" role="status" aria-live="polite">Loading completion messages...</p>
+                    <table>
+                        <thead>
+                            <tr><th>TIME</th><th>DRIVER</th><th>ROUTE</th><th>MESSAGE</th></tr>
+                        </thead>
+                        <tbody id="completion-messages"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="box">
+                <div class="box-head">
                     <h2>Waiting Alerts</h2>
                 </div>
                 <table>
@@ -89,5 +104,6 @@
 </div>
 <script src="js/current_user.js" defer></script>
 <script src="js/route_assignments.js" defer></script>
+<script src="js/dispatcher_completions.js" defer></script>
 </body>
 </html>

@@ -21,9 +21,8 @@
 --  Running this file again is safe: it drops the old tables
 --  and builds the database fresh.
 --
---  The administrator account is in the users table
---  (username: admin). Its password is stored as a bcrypt
---  hash, never in plain text.
+--  The seeded example users have demo email/password logins.
+--  Passwords are stored as bcrypt hashes, never in plain text.
 -- ============================================================
 
 CREATE DATABASE IF NOT EXISTS smart_sweep CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -48,15 +47,15 @@ CREATE TABLE users (
     status        VARCHAR(30)  NOT NULL DEFAULT 'Active'
 );
 
-INSERT INTO users (full_name, username, password_hash, role, phone, status) VALUES
-('Ryan Wachira',  'admin',   '$2y$10$ALBaMgkiOco6wOtfeNajjuchCwuzvvE08l/d8GEyBkuxJYmwDH4/W', 'Administrator',     '0712 345 678', 'Active'),
-('David Kamau',   'dkamau',  NULL, 'Dispatcher',        '0733 218 540', 'Active'),
-('James Mwangi',  'jmwangi', NULL, 'Collection Driver', '0701 884 236', 'Active'),
-('Ann Wambui',    'awambui', NULL, 'Accountant',        '0722 450 917', 'Active'),
-('Peter Otieno',  'potieno', NULL, 'Collection Driver', '0740 663 128', 'Active'),
-('Grace Achieng', 'gachieng',NULL, 'Resident',          '0715 902 344', 'Active'),
-('Faith Njeri',   'fnjeri',  NULL, 'Resident',          '0768 117 205', 'Unpaid Invoice'),
-('John Kiprop',   'jkiprop', NULL, 'Resident',          '0790 554 731', 'Active');
+INSERT INTO users (full_name, username, email, estate, password_hash, role, phone, status) VALUES
+('Ryan Wachira',  'admin',    'admin@smartsweep.test',    NULL,       '$2y$10$/SiuhpgUGGlas1fUcsU6..92gk4NFo3DCsDOSQEdjECfIeGX8ZjLi', 'Administrator',     '0712 345 678', 'Active'),
+('David Kamau',   'dkamau',   'dkamau@smartsweep.test',   NULL,       '$2y$10$Qz9VnM1ePF0f.OGE1xg1j.grkFdD.o/bmEPz/cB6ENlkIpCyte2Hu', 'Dispatcher',        '0733 218 540', 'Active'),
+('James Mwangi',  'jmwangi',  'jmwangi@smartsweep.test',  NULL,       '$2y$10$okgch/geweD5K7PCTswbS.9VNhvoKz7.HLeh1t.vF3RU.mLxL5HH2', 'Collection Driver', '0701 884 236', 'Active'),
+('Ann Wambui',    'awambui',  'awambui@smartsweep.test',  NULL,       '$2y$10$LRTpa8d1SwvB7Vf3DYEZ7u.2PX2hosjTkMD.xE6zuo4S0YANbipHK', 'Accountant',        '0722 450 917', 'Active'),
+('Peter Otieno',  'potieno',  'potieno@smartsweep.test',  NULL,       '$2y$10$/YjmN9H08q.990x7SCtgRumU5oRxg7RUZjr03qKEfSe4VQ/9XPOfO', 'Collection Driver', '0740 663 128', 'Active'),
+('Grace Achieng', 'gachieng', 'gachieng@smartsweep.test', 'Kilimani', '$2y$10$r4cCtGl6Rptsg.iMMORY..K3xuOW1BEmq9IpR.EDc0SD4B.Wf04LK', 'Resident',          '0715 902 344', 'Active'),
+('Faith Njeri',   'fnjeri',   'fnjeri@smartsweep.test',   'Ruaka',    '$2y$10$iTysqNKQkosDLFlFyHhduu7FmhwYEjxQfngy1cbsqGxFi7WVlmluq', 'Resident',          '0768 117 205', 'Unpaid Invoice'),
+('John Kiprop',   'jkiprop',  'jkiprop@smartsweep.test',  'Karen',    '$2y$10$m0rgC0Fb9qftqEWpndmblOgremDPRIr7EXFr8zAwLOZQHzNwtXMM2', 'Resident',          '0790 554 731', 'Active');
 
 -- ------------------------------------------------------------
 --  bins — every smart bin. The status is stored as a word:
@@ -115,6 +114,7 @@ INSERT INTO alerts (alert_code, subject, alert_type, message, status) VALUES
 --  routes — one route is one truck trip. The stops are kept
 --  as one simple list, in the order the driver visits them.
 -- ------------------------------------------------------------
+DROP TABLE IF EXISTS driver_completion_messages;
 DROP TABLE IF EXISTS routes;
 CREATE TABLE routes (
     id         INT AUTO_INCREMENT PRIMARY KEY,
@@ -132,6 +132,20 @@ INSERT INTO routes (route_code, name, driver, vehicle, status, stops) VALUES
 ('R-02', 'Westlands Round',          'M. Njoroge', 'KDL 907C', 'Completed',   'Depot → NRB-002 Westlands (74%) → NRB-008 Lavington (79%) → Dandora Dumpsite'),
 ('R-01', 'Karen & South C Round',    'P. Otieno',  'KDL 452B', 'Completed',   'Depot → NRB-003 Karen (41%) → NRB-007 South C (37%) → NRB-005 Embakasi (23%) → Dandora Dumpsite');
 
+CREATE TABLE driver_completion_messages (
+    id          INT AUTO_INCREMENT PRIMARY KEY,
+    route_code  VARCHAR(10)  NOT NULL,
+    driver_email VARCHAR(254) NOT NULL,
+    driver_name VARCHAR(100) NOT NULL,
+    message     VARCHAR(255) NOT NULL,
+    created_at  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    KEY idx_driver_completion_driver_created (driver_email, created_at),
+    KEY idx_driver_completion_created (created_at),
+    CONSTRAINT fk_driver_completion_route
+        FOREIGN KEY (route_code) REFERENCES routes (route_code)
+        ON DELETE CASCADE
+);
+
 -- ------------------------------------------------------------
 --  invoices — bills sent to residents.
 -- ------------------------------------------------------------
@@ -139,10 +153,12 @@ DROP TABLE IF EXISTS invoices;
 CREATE TABLE invoices (
     id            INT AUTO_INCREMENT PRIMARY KEY,
     invoice_code  VARCHAR(10)  NOT NULL UNIQUE,
+    bin_code      VARCHAR(10)  NULL,
     resident_name VARCHAR(100) NOT NULL,
     estate        VARCHAR(80)  NOT NULL,
     amount        INT          NOT NULL,
-    status        VARCHAR(10)  NOT NULL
+    status        VARCHAR(10)  NOT NULL,
+    KEY idx_invoices_bin_code (bin_code)
 );
 
 INSERT INTO invoices (invoice_code, resident_name, estate, amount, status) VALUES

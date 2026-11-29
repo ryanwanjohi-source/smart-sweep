@@ -15,6 +15,7 @@
             <p class="sub">Enter the bin details below. A unique bin code will be assigned automatically.</p>
 
             <form action="new_bin.php" method="post">
+                <input type="hidden" id="resident_email" name="resident_email">
                 <div class="field">
                     <label for="location">Location</label>
                     <input type="text" id="location" name="location" maxlength="120"
@@ -40,5 +41,6 @@
         </div>
     </div>
     <script src="js/current_user.js" defer></script>
+    <script src="js/register_bin.js" defer></script>
 </body>
 </html>

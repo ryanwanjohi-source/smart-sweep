@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Smart Sweep — demo login. The username determines the role dashboard. -->
+<!-- Smart Sweep login -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -7,6 +7,7 @@
     <title>Login — Smart Sweep</title>
     <!-- This line brings in all the colours and layout from the CSS file -->
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/require_php_server.js"></script>
 </head>
 <body>
 
@@ -19,37 +20,21 @@
             <h1>Welcome back</h1>
             <p class="sub">Log in to continue to the Smart Sweep system.</p>
 
-            <div class="demo">
-                Demo usernames: <b>admin</b>, <b>dkamau</b>, <b>jmwangi</b>, <b>potieno</b>,
-                <b>awambwi</b>, <b>gachieng</b>, <b>fnjeri</b>, <b>jkiprop</b>.
-                Enter any password; this prototype does not verify passwords.
-            </div>
             <p id="login-message" class="small" role="status" aria-live="polite"></p>
 
-            <form id="login-form">
+            <form id="login-form" action="login.php" method="post">
                 <div class="field">
-                    <label for="username">Choose an actor</label>
-                    <select id="username" name="username" required>
-                        <option value="">Select an actor</option>
-                        <option value="admin">Ryan Wachira — Administrator</option>
-                        <option value="dkamau">David Kamau — Dispatcher</option>
-                        <option value="jmwangi">James Mwangi — Collection Driver</option>
-                        <option value="potieno">Peter Otieno — Collection Driver</option>
-                        <option value="awambwi">Ann Wambui — Accountant</option>
-                        <option value="gachieng">Grace Achieng — Resident</option>
-                        <option value="fnjeri">Faith Njeri — Resident</option>
-                        <option value="jkiprop">John Kiprop — Resident</option>
-                    </select>
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email address" maxlength="254" autocomplete="email" required>
                 </div>
                 <div class="field">
                     <label for="password">Password</label>
-                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" maxlength="72" autocomplete="current-password" required>
                 </div>
                 <button type="submit" class="btn">Log In</button>
             </form>
 
             <div class="login-links">
-                <a href="#">Forgot password?</a>
                 <a href="signup.html" class="right">Register as a resident</a>
             </div>
         </div>

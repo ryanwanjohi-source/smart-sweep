@@ -14,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     $fullName = trim($postString('fullname'));
     $username = trim($postString('username'));
     $phone = trim($postString('phone'));
-    $email = trim($postString('email'));
+    $email = strtolower(trim($postString('email')));
     $estate = trim($postString('estate'));
     $password = $postString('password');
     $confirm = $postString('confirm');

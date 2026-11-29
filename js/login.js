@@ -1,32 +1,36 @@
-const demoAccounts = new Map([
-    ['admin', { name: 'Ryan Wachira', role: 'Administrator', page: 'admin.html' }],
-    ['dkamau', { name: 'David Kamau', role: 'Dispatcher', page: 'dispatcher.html' }],
-    ['jmwangi', { name: 'James Mwangi', role: 'Collection Driver', page: 'routes.html' }],
-    ['potieno', { name: 'Peter Otieno', role: 'Collection Driver', page: 'routes.html' }],
-    ['awambwi', { name: 'Ann Wambui', role: 'Accountant', page: 'reports.html' }],
-    ['awambui', { name: 'Ann Wambui', role: 'Accountant', page: 'reports.html' }],
-    ['gachieng', { name: 'Grace Achieng', role: 'Resident', page: 'dashboard.html' }],
-    ['fnjeri', { name: 'Faith Njeri', role: 'Resident', page: 'dashboard.html' }],
-    ['jkiprop', { name: 'John Kiprop', role: 'Resident', page: 'dashboard.html' }],
-]);
-
 const loginForm = document.getElementById('login-form');
 const loginMessage = document.getElementById('login-message');
 
-loginForm.addEventListener('submit', (event) => {
+loginForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     sessionStorage.removeItem('smartSweepName');
     sessionStorage.removeItem('smartSweepRole');
+    sessionStorage.removeItem('smartSweepEmail');
 
-    const username = loginForm.elements.username.value.trim().toLowerCase();
-    const account = demoAccounts.get(username);
+    const submitButton = loginForm.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    loginMessage.textContent = '';
 
-    if (!account) {
-        loginMessage.textContent = 'Username not recognized. Use one of the demo usernames listed above.';
-        return;
+    try {
+        const response = await fetch(loginForm.action, {
+            method: 'POST',
+            body: new FormData(loginForm),
+            headers: { Accept: 'application/json' },
+        });
+        const result = await response.json();
+
+        if (!response.ok) {
+            loginMessage.textContent = result.error || 'Unable to log in. Check your email and password.';
+            return;
+        }
+
+        sessionStorage.setItem('smartSweepName', result.name);
+        sessionStorage.setItem('smartSweepRole', result.role);
+        sessionStorage.setItem('smartSweepEmail', result.email);
+        window.location.assign(result.page);
+    } catch {
+        loginMessage.textContent = 'Could not contact the login endpoint. Open http://127.0.0.1:8000/login.html using the PHP server, not a local file or static preview.';
+    } finally {
+        submitButton.disabled = false;
     }
-
-    sessionStorage.setItem('smartSweepName', account.name);
-    sessionStorage.setItem('smartSweepRole', account.role);
-    window.location.assign(account.page);
 });

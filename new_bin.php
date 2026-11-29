@@ -4,9 +4,14 @@ declare(strict_types=1);
 $errors = [];
 $success = '';
 $binCode = '';
+$invoiceCode = '';
 $location = '';
 $wasteType = '';
+$residentEmail = '';
+$invoiceDetails = null;
 $bins = [];
+
+require_once __DIR__ . '/lib/invoice.php';
 
 function h(string $value): string
 {
@@ -47,6 +52,7 @@ try {
 
         $location = trim($postString('location'));
         $wasteType = trim($postString('waste_type'));
+        $residentEmail = strtolower(trim($postString('resident_email')));
         $allowedWasteTypes = ['General', 'Dry Recyclables', 'Wet Organic', 'Metallic'];
 
         if ($location === '' || strlen($location) > 120) {
@@ -55,11 +61,39 @@ try {
         if (!in_array($wasteType, $allowedWasteTypes, true)) {
             $errors[] = 'Choose a valid waste type.';
         }
+        if (!filter_var($residentEmail, FILTER_VALIDATE_EMAIL) || strlen($residentEmail) > 254) {
+            $errors[] = 'Sign in again before registering a bin so the invoice can be assigned to your account.';
+        }
 
         if (!$errors) {
+            $residentStatement = $pdo->prepare(
+                'SELECT full_name, estate
+                 FROM users
+                 WHERE email = :email AND role = :role
+                 LIMIT 1'
+            );
+            $residentStatement->execute([
+                'email' => $residentEmail,
+                'role' => 'Resident',
+            ]);
+            $resident = $residentStatement->fetch(PDO::FETCH_ASSOC);
+
+            if (!$resident) {
+                $errors[] = 'The signed-in account is not a resident. Sign in with a resident account and try again.';
+            }
+        }
+
+        if (!$errors) {
+            $invoiceEstate = trim((string)($resident['estate'] ?? ''));
+            if ($invoiceEstate === '') {
+                $invoiceEstate = substr($location, 0, 80);
+            }
+
             for ($attempt = 0; $attempt < 3; $attempt++) {
                 $binCode = nextBinCode($pdo);
+                $invoiceCode = nextInvoiceCode($pdo);
                 try {
+                    $pdo->beginTransaction();
                     $statement = $pdo->prepare(
                         'INSERT INTO bins (bin_code, location, waste_type, fill_level, weight_kg, status)
                          VALUES (:bin_code, :location, :waste_type, NULL, NULL, :status)'
@@ -70,9 +104,30 @@ try {
                         'waste_type' => $wasteType,
                         'status' => 'Offline',
                     ]);
-                    $success = "Bin {$binCode} is registered and will show sensor readings when it first reports.";
-                    break;
+                    $invoiceStatement = $pdo->prepare(
+                        'INSERT INTO invoices (invoice_code, bin_code, resident_name, estate, amount, status)
+                         VALUES (:invoice_code, :bin_code, :resident_name, :estate, :amount, :status)'
+                    );
+                    $invoiceStatement->execute([
+                        'invoice_code' => $invoiceCode,
+                        'bin_code' => $binCode,
+                        'resident_name' => $resident['full_name'],
+                        'estate' => $invoiceEstate,
+                        'amount' => 1500,
+                        'status' => 'Unpaid',
+                    ]);
+                    $pdo->commit();
+
+                    header(
+                        'Location: new_bin.php?bin=' . rawurlencode($binCode) . '&invoice=' . rawurlencode($invoiceCode),
+                        true,
+                        303
+                    );
+                    exit;
                 } catch (PDOException $exception) {
+                    if ($pdo->inTransaction()) {
+                        $pdo->rollBack();
+                    }
                     $isDuplicate = ($exception->errorInfo[1] ?? null) === 1062
                         || $exception->getCode() === '23000';
                     if (!$isDuplicate || $attempt === 2) {
@@ -81,6 +136,31 @@ try {
                 }
             }
         }
+    } elseif (isset($_GET['bin'], $_GET['invoice'])
+        && is_string($_GET['bin']) && is_string($_GET['invoice'])
+        && preg_match('/^NRB-\d{3,6}$/D', $_GET['bin'])
+        && preg_match('/^INV-\d{4,6}$/D', $_GET['invoice'])) {
+        $statement = $pdo->prepare(
+            'SELECT i.invoice_code, i.bin_code, i.resident_name, i.estate, i.amount, i.status,
+                    b.location, b.waste_type
+             FROM invoices i
+             INNER JOIN bins b ON b.bin_code = i.bin_code
+             WHERE i.invoice_code = :invoice_code AND i.bin_code = :bin_code
+             LIMIT 1'
+        );
+        $statement->execute([
+            'invoice_code' => $_GET['invoice'],
+            'bin_code' => $_GET['bin'],
+        ]);
+        $invoiceDetails = $statement->fetch(PDO::FETCH_ASSOC) ?: null;
+
+        if ($invoiceDetails) {
+            $binCode = (string)$invoiceDetails['bin_code'];
+            $invoiceCode = (string)$invoiceDetails['invoice_code'];
+            $success = "Bin {$binCode} is registered. Invoice {$invoiceCode} is ready to download.";
+        } else {
+            $errors[] = 'The registered bin invoice could not be found.';
+        }
     }
 
     $bins = $pdo->query(
@@ -88,9 +168,12 @@ try {
          FROM bins ORDER BY id DESC LIMIT 10'
     )->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $exception) {
+    if (isset($pdo) && $pdo instanceof PDO && $pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
     error_log('Smart Sweep bin registration failed: ' . $exception->getMessage());
     http_response_code(500);
-    $errors[] = 'The bin could not be saved or loaded. Check that MySQL is running and the database connection is configured.';
+    $errors[] = 'The bin and invoice could not be saved or loaded. Check that MySQL is running and the database connection is configured.';
 } catch (RuntimeException $exception) {
     $errors[] = $exception->getMessage();
 }
@@ -134,7 +217,18 @@ try {
             <div class="box">
                 <div class="box-head"><h2>New bin details</h2></div>
                 <?php if ($success !== ''): ?>
-                    <p class="demo"><?= h($success) ?></p>
+                    <div class="demo" role="status">
+                        <p><?= h($success) ?></p>
+                        <?php if ($invoiceDetails): ?>
+                            <p>Invoice amount: KSh <?= number_format((int)$invoiceDetails['amount']) ?> — <?= h((string)$invoiceDetails['status']) ?></p>
+                            <a class="btn" id="download-invoice" href="download_invoice.php?code=<?= rawurlencode($invoiceCode) ?>">
+                                Download invoice PDF
+                            </a>
+                            <script>
+                                window.addEventListener('load', () => document.getElementById('download-invoice').click());
+                            </script>
+                        <?php endif; ?>
+                    </div>
                 <?php endif; ?>
                 <?php if ($errors): ?>
                     <div class="demo">
@@ -147,6 +241,7 @@ try {
                 <p><a class="btn btn-white" href="bins.html">Back to Smart Bins</a></p>
                 <p class="demo">Bin code: assigned automatically</p>
                 <form action="new_bin.php" method="post">
+                    <input type="hidden" id="resident_email" name="resident_email" value="<?= h($residentEmail) ?>">
                     <div class="field">
                         <label for="location">Location</label>
                         <input type="text" id="location" name="location" maxlength="120"
@@ -194,5 +289,6 @@ try {
     </div>
 </div>
 <script src="js/current_user.js" defer></script>
+<script src="js/register_bin.js" defer></script>
 </body>
 </html>

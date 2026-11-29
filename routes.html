@@ -78,6 +78,10 @@
                     <span class="stop">NRB-009 Kileleshwa (54%)</span> <span class="arrow">→</span>
                     <span class="stop">Dandora Dumpsite</span>
                 </div>
+                <div class="route-completion" data-route-completion="R-05" hidden>
+                    <button class="btn" type="button" data-complete-route="R-05">Notify dispatcher: task completed</button>
+                    <p class="small grey-text" data-completion-status="R-05" role="status" aria-live="polite"></p>
+                </div>
             </div>
 
             <div class="box" data-route-card="R-03">
@@ -92,6 +96,10 @@
                     <span class="stop">NRB-011 Ruaraka (offline)</span> <span class="arrow">→</span>
                     <span class="stop">Dandora Dumpsite</span>
                 </div>
+                <div class="route-completion" data-route-completion="R-03" hidden>
+                    <button class="btn" type="button" data-complete-route="R-03">Notify dispatcher: task completed</button>
+                    <p class="small grey-text" data-completion-status="R-03" role="status" aria-live="polite"></p>
+                </div>
             </div>
 
             <div class="box" data-route-card="R-02">
@@ -105,6 +113,10 @@
                     <span class="stop">NRB-002 Westlands (74%)</span> <span class="arrow">→</span>
                     <span class="stop">NRB-008 Lavington (79%)</span> <span class="arrow">→</span>
                     <span class="stop">Dandora Dumpsite</span>
+                </div>
+                <div class="route-completion" data-route-completion="R-02" hidden>
+                    <button class="btn" type="button" data-complete-route="R-02">Notify dispatcher: task completed</button>
+                    <p class="small grey-text" data-completion-status="R-02" role="status" aria-live="polite"></p>
                 </div>
             </div>
 
@@ -121,6 +133,10 @@
                     <span class="stop">NRB-005 Embakasi (23%)</span> <span class="arrow">→</span>
                     <span class="stop">Dandora Dumpsite</span>
                 </div>
+                <div class="route-completion" data-route-completion="R-01" hidden>
+                    <button class="btn" type="button" data-complete-route="R-01">Notify dispatcher: task completed</button>
+                    <p class="small grey-text" data-completion-status="R-01" role="status" aria-live="polite"></p>
+                </div>
             </div>
 
             <p id="no-driver-routes" class="foot-note" hidden>No routes are currently assigned to you.</p>
@@ -131,5 +147,6 @@
 
 <script src="js/current_user.js" defer></script>
 <script src="js/route_assignments.js" defer></script>
+<script src="js/driver_completions.js" defer></script>
 </body>
 </html>
